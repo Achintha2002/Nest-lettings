@@ -62,4 +62,29 @@ document.addEventListener('DOMContentLoaded', () => {
       behavior: 'smooth'
     });
   });
+
+  // Contact Form Submission Handler
+  const contactForm = document.getElementById('contactForm');
+  const formFeedback = document.getElementById('formFeedback');
+  contactForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fullName')?.value || '';
+    const phone = document.getElementById('phone')?.value || '';
+    const email = document.getElementById('email')?.value || '';
+    const enquiry = document.getElementById('enquiryType')?.value || '';
+    const message = document.getElementById('message')?.value || '';
+
+    const subject = encodeURIComponent(`NEST LETTINGS Enquiry: ${enquiry} - ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nEnquiry Type: ${enquiry}\n\nMessage:\n${message}`
+    );
+
+    if (formFeedback) {
+      formFeedback.style.display = 'block';
+    }
+
+    setTimeout(() => {
+      window.location.href = `mailto:info@nestlettings.com?subject=${subject}&body=${body}`;
+    }, 400);
+  });
 });
